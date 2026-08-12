@@ -1,0 +1,32 @@
+<section id="education" class="education-section">
+  <div class="section-container">
+    <!-- Section Header -->
+    <div class="section-header" appScrollReveal>
+      <span class="eyebrow">04. Credentials</span>
+      <h2 class="section-title">Education & Certifications</h2>
+      <p class="section-subtitle">Academic qualifications and international linguistic credentials.</p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="education-grid">
+      @for (item of educationList; track item.title; let idx = $index) {
+        <div 
+          class="glass-card edu-card" 
+          appScrollReveal 
+          [revealDelay]="(0.1 + idx * 0.15) + 's'"
+        >
+          <div class="edu-header">
+            <div class="edu-icon">{{ item.icon }}</div>
+            <div class="edu-badge font-mono">{{ item.badge }}</div>
+          </div>
+
+          <h3 class="edu-title font-serif">{{ item.title }}</h3>
+          <h4 class="edu-institution">{{ item.institution }}</h4>
+          <span class="edu-period font-mono">{{ item.period }}</span>
+
+          <p class="edu-desc">{{ item.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

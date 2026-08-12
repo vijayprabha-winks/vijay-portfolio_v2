@@ -1,0 +1,63 @@
+<section id="about" class="about-section">
+  <div class="section-container">
+    <!-- Eyebrow & Title -->
+    <div class="section-header" appScrollReveal>
+      <span class="eyebrow">01. About Me</span>
+      <h2 class="section-title">Architecting Modern Web Experiences</h2>
+      <p class="section-subtitle">Bridging engineering precision with sleek, user-centric visual aesthetics.</p>
+    </div>
+
+    <div class="about-grid">
+      <!-- Left Bio Card -->
+      <div class="glass-card bio-card" appScrollReveal revealDelay="0.1s">
+        <h3 class="bio-heading font-serif">Engineering Scalable Angular Solutions</h3>
+        <p class="bio-text">
+          I am a <strong>Front-End Developer</strong> based in <strong>Ambattur, Chennai</strong>, with 3 years of hands-on experience building robust, scalable web applications across international client projects in Saudi Arabia, Japan, and India.
+        </p>
+        <p class="bio-text">
+          My expertise spans <strong>Angular (18+)</strong>, <strong>React.js</strong>, <strong>TypeScript</strong>, and modern <strong>SCSS design systems</strong>. I specialize in integrating real-time telemetry, spatial GIS mapping (Google Maps API), complex REST API workflows, and secure digital platforms in fast-paced agile environments.
+        </p>
+
+        <div class="bio-footer">
+          <div class="location-badge">
+            <span class="pulse-dot"></span>
+            Based in Chennai, India (Open to Remote & Onsite Opportunities)
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Key Stats Grid -->
+      <div class="stats-column">
+        @for (stat of stats; track stat.label; let idx = $index) {
+          <div 
+            class="glass-card stat-card" 
+            appScrollReveal 
+            [revealDelay]="(0.15 + idx * 0.1) + 's'"
+          >
+            <div class="stat-top">
+              <span class="stat-value font-serif">{{ stat.value }}</span>
+              <span class="stat-suffix font-mono">{{ stat.suffix }}</span>
+            </div>
+            <h4 class="stat-label">{{ stat.label }}</h4>
+            <p class="stat-desc">{{ stat.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Highlights Cards Row -->
+    <div class="highlights-row">
+      @for (item of highlights; track item.title; let idx = $index) {
+        <div 
+          class="glass-card highlight-card" 
+          appScrollReveal 
+          [revealDelay]="(0.2 + idx * 0.1) + 's'"
+        >
+          <div class="icon-box">{{ item.icon }}</div>
+          <h4 class="highlight-title">{{ item.title }}</h4>
+          <p class="highlight-desc">{{ item.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,97 @@
+<section id="experience" class="experience-section">
+  <div class="section-container">
+    <!-- Section Header -->
+    <div class="section-header" appScrollReveal>
+      <span class="eyebrow">03. Career Journey</span>
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="section-subtitle">Impactful enterprise projects delivered across Saudi Arabia, Japan, and India.</p>
+    </div>
+
+    <!-- Timeline Wrapper -->
+    <div class="timeline-container">
+      <!-- Animated Central Progress Line -->
+      <div class="timeline-line"></div>
+
+      <!-- Experience Cards -->
+      <div class="timeline-items">
+        @for (item of experiences(); track item.id; let idx = $index) {
+          <div 
+            class="timeline-item" 
+            appScrollReveal 
+            [revealDelay]="(0.1 + idx * 0.15) + 's'"
+            [class.is-expanded]="item.expanded"
+          >
+            <!-- Timeline Node Indicator -->
+            <div class="timeline-node">
+              <span class="node-dot"></span>
+            </div>
+
+            <!-- Glass Card -->
+            <div class="glass-card experience-card">
+              <!-- Card Header / Always Visible -->
+              <div class="card-top" (click)="toggleExpand(idx)">
+                <div class="role-group">
+                  <div class="period-badge font-mono">{{ item.period }}</div>
+                  <h3 class="role-title font-serif">{{ item.role }}</h3>
+                  <div class="company-row">
+                    <span class="company-name">{{ item.company }}</span>
+                    <span class="bullet-sep">•</span>
+                    <span class="client-name">{{ item.client }}</span>
+                  </div>
+                </div>
+
+                <div class="card-controls">
+                  <span class="location-tag font-mono">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pin-icon">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    {{ item.location }}
+                  </span>
+
+                  <button 
+                    type="button" 
+                    class="expand-btn" 
+                    [attr.aria-expanded]="item.expanded"
+                    aria-label="Toggle Project Details"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron-icon" [class.rotated]="item.expanded">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Project Subtitle -->
+              <div class="project-banner">
+                <span class="project-label font-mono">PROJECT:</span>
+                <span class="project-title">{{ item.project }}</span>
+              </div>
+
+              <!-- Expandable Content -->
+              @if (item.expanded) {
+                <div class="card-body">
+                  <ul class="bullet-list">
+                    @for (bullet of item.bullets; track bullet) {
+                      <li class="bullet-item">
+                        <span class="bullet-icon">▹</span>
+                        <span>{{ bullet }}</span>
+                      </li>
+                    }
+                  </ul>
+
+                  <!-- Tech Stack Tags -->
+                  <div class="tag-cloud">
+                    @for (tag of item.tags; track tag) {
+                      <span class="glass-pill">{{ tag }}</span>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

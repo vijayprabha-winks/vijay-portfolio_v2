@@ -1,0 +1,34 @@
+<footer class="footer-section">
+  <!-- Thin Emerald Hairline Border -->
+  <div class="emerald-hairline"></div>
+
+  <div class="footer-container">
+    <div class="footer-content">
+      <!-- Brand Initials -->
+      <div class="footer-brand">
+        <span class="logo-text font-serif">VP</span>
+        <span class="brand-text">Vijay Prabhakaran — Senior Angular Developer</span>
+      </div>
+
+      <!-- Copyright Text -->
+      <div class="copyright-text">
+        © {{ currentYear }} Vijay Prabhakaran. Crafted with Angular 19 & SCSS.
+      </div>
+
+      <!-- Back To Top Button -->
+      <button 
+        type="button" 
+        class="back-to-top-btn" 
+        (click)="scrollToTop()" 
+        aria-label="Scroll to top of page"
+        title="Back to Top"
+      >
+        <span>Back to top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="arrow-up-icon">
+          <line x1="12" y1="19" x2="12" y2="5"></line>
+          <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</footer>
