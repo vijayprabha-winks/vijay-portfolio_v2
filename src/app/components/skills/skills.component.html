@@ -1,0 +1,41 @@
+<section id="skills" class="skills-section">
+  <div class="section-container">
+    <!-- Section Header -->
+    <div class="section-header" appScrollReveal>
+      <span class="eyebrow">02. Expertise</span>
+      <h2 class="section-title">Technical Capabilities & Tools</h2>
+      <p class="section-subtitle">A curated collection of languages, frameworks, and tools used to deliver production-grade platforms.</p>
+    </div>
+
+    <!-- Skills Category Grid -->
+    <div class="skills-grid">
+      @for (cat of categories; track cat.title; let catIdx = $index) {
+        <div 
+          class="glass-card skill-card" 
+          appScrollReveal 
+          [revealDelay]="(0.1 + catIdx * 0.15) + 's'"
+        >
+          <div class="card-header">
+            <div class="header-icon">{{ cat.icon }}</div>
+            <div>
+              <h3 class="card-title font-serif">{{ cat.title }}</h3>
+              <p class="card-subtitle">{{ cat.subtitle }}</p>
+            </div>
+          </div>
+
+          <div class="badge-grid">
+            @for (skill of cat.skills; track skill.name) {
+              <div class="skill-pill">
+                @if (skill.iconSymbol) {
+                  <span class="pill-icon">{{ skill.iconSymbol }}</span>
+                }
+                <span class="pill-name">{{ skill.name }}</span>
+                <span class="pill-level">{{ skill.level }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

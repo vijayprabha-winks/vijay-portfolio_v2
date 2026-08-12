@@ -1,0 +1,115 @@
+<header class="navbar-header" [class.is-scrolled]="isScrolled()">
+  <div class="nav-container">
+    <!-- Brand Logo Mark -->
+    <a href="#hero" class="brand-logo" (click)="closeMobileMenu()">
+      <span class="logo-box">
+        <span class="logo-text">VP</span>
+      </span>
+      <span class="brand-name">
+        Vijay <span class="accent-dot">.dev</span>
+      </span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <nav class="desktop-nav">
+      <ul class="nav-list">
+        @for (item of navItems; track item.href) {
+          <li class="nav-item">
+            <a 
+              [href]="item.href" 
+              class="nav-link" 
+              [class.active]="activeSection() === item.href.substring(1)"
+            >
+              {{ item.label }}
+              <span class="indicator"></span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Header Actions (Theme Toggle + Resume Button) -->
+    <div class="nav-actions">
+      <!-- Theme Switcher -->
+      <button 
+        type="button" 
+        class="theme-toggle-btn" 
+        (click)="toggleTheme()" 
+        [attr.aria-label]="themeService.isDark() ? 'Switch to Light Theme' : 'Switch to Dark Theme'"
+        title="Toggle Theme"
+      >
+        <div class="icon-container" [class.is-dark]="themeService.isDark()">
+          <!-- Sun Icon for Light Mode target -->
+          <svg class="icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+
+          <!-- Moon Icon for Dark Mode target -->
+          <svg class="icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </div>
+      </button>
+
+      <!-- Download Resume Button -->
+      <a 
+        href="assets/resume.pdf" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="resume-btn"
+      >
+        <span>Resume</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="download-icon">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button 
+        type="button" 
+        class="mobile-menu-btn" 
+        (click)="toggleMobileMenu()" 
+        [class.is-open]="isMobileMenuOpen()"
+        aria-label="Toggle Navigation Menu"
+      >
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" [class.is-open]="isMobileMenuOpen()">
+    <nav class="mobile-nav">
+      <ul>
+        @for (item of navItems; track item.href) {
+          <li>
+            <a 
+              [href]="item.href" 
+              (click)="closeMobileMenu()"
+              [class.active]="activeSection() === item.href.substring(1)"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+        <li class="mobile-resume-wrapper">
+          <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary w-full">
+            Download Resume
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

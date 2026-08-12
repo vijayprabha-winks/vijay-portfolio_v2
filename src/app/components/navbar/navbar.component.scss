@@ -1,0 +1,320 @@
+.navbar-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.25rem 0;
+  transition: all 0.4s var(--ease-in-out-smooth);
+
+  &.is-scrolled {
+    padding: 0.75rem 0;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--surface-border);
+    box-shadow: var(--glass-shadow);
+  }
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand Logo */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text-primary);
+
+  .logo-box {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px var(--accent-glow);
+    transition: all 0.3s ease;
+
+    .logo-text {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+  }
+
+  .brand-name {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+
+    .accent-dot {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+  }
+
+  &:hover .logo-box {
+    border-color: var(--accent);
+    transform: rotate(-5deg) scale(1.05);
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+}
+
+/* Desktop Navigation Links */
+.desktop-nav {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+  }
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  position: relative;
+  padding: 0.35rem 0;
+  transition: color 0.3s ease;
+
+  .indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    transition: width 0.3s var(--ease-out-expo);
+    border-radius: 9999px;
+  }
+
+  &:hover, &.active {
+    color: var(--text-primary);
+
+    .indicator {
+      width: 100%;
+    }
+  }
+
+  &.active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+}
+
+/* Action Controls */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+/* Theme Switcher Button */
+.theme-toggle-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: scale(1.08);
+    box-shadow: 0 0 15px var(--accent-glow);
+  }
+
+  .icon-container {
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.5s var(--ease-out-expo);
+
+    .icon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.3s ease, transform 0.5s var(--ease-out-expo);
+    }
+
+    .sun-icon {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.5);
+    }
+    .moon-icon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    &.is-dark {
+      .sun-icon {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+      .moon-icon {
+        opacity: 0;
+        transform: rotate(90deg) scale(0.5);
+      }
+    }
+  }
+}
+
+/* Resume Download Button */
+.resume-btn {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+
+  @media (min-width: 640px) {
+    display: inline-flex;
+  }
+
+  .download-icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--accent);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--accent-glow);
+
+    .download-icon {
+      transform: translateY(2px);
+    }
+  }
+}
+
+/* Mobile Hamburger Button */
+.mobile-menu-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 2.35rem;
+  height: 2.35rem;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.5rem;
+  padding: 0 0.5rem;
+  cursor: pointer;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+
+  .bar {
+    width: 100%;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  &.is-open {
+    .bar-1 {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .bar-2 {
+      opacity: 0;
+    }
+    .bar-3 {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+  }
+}
+
+/* Mobile Navigation Drawer */
+.mobile-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: var(--nav-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--surface-border);
+  padding: 1.5rem;
+  transform: translateY(-200%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.4s var(--ease-out-expo), opacity 0.3s ease, visibility 0.3s;
+
+  &.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    a {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.5rem 0;
+
+      &.active, &:hover {
+        color: var(--accent);
+      }
+    }
+  }
+
+  .mobile-resume-wrapper {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--surface-border);
+  }
+}
